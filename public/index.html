@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Pemeriksa Dalam (PD) IPG</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <!-- Header -->
+  <header class="bg-blue-900 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight">Portal Pemeriksa Dalam (PD) IPG</h1>
+        <p class="text-xs text-blue-200">Fasa Perancangan &amp; Fasa Selepas Moderasi • Buku Panduan Pentaksiran IPG (2026) &amp; Manual Kerja PD</p>
+      </div>
+      <nav class="flex gap-2">
+        <button id="tabLecturer" onclick="switchTab('lecturer')" class="px-4 py-2 rounded-lg text-sm font-medium bg-white text-blue-900 shadow">
+          Penghantaran Pensyarah
+        </button>
+        <button id="tabPD" onclick="switchTab('pd')" class="px-4 py-2 rounded-lg text-sm font-medium bg-blue-800 text-blue-100 hover:bg-blue-700">
+          Papan Pemuka PD
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <!-- TAB 1: PENSYARAH -->
+    <section id="sectionLecturer" class="space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <h2 class="text-lg font-semibold text-slate-900 mb-1">Borang Penghantaran Dokumen Pentaksiran</h2>
+        <p class="text-sm text-slate-500 mb-5">Sila muat naik bahan (PDF/DOCX/XLSX) atau sertakan pautan (Google Drive / i-TEMS) untuk semakan Pemeriksa Dalam.</p>
+
+        <form id="submissionForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Pensyarah / Penyelaras *</label>
+            <input type="text" name="lecturerName" required placeholder="Cth: Dr. Ahmad bin Ali" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Jabatan Akademik</label>
+            <input type="text" name="department" placeholder="Cth: Jabatan Ilmu Pendidikan" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Program *</label>
+            <select name="program" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="PISMP">PISMP</option>
+              <option value="PPISMP">PPISMP</option>
+              <option value="PDPP">PDPP</option>
+              <option value="PDPM">PDPM</option>
+              <option value="PITO">PITO</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Semester / Tahun</label>
+            <input type="text" name="semesterYear" placeholder="Cth: Sem 1 / Tahun 2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Kod Kursus *</label>
+            <input type="text" name="courseCode" required placeholder="Cth: EDUP3063" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Kursus *</label>
+            <input type="text" name="courseName" required placeholder="Cth: Pentaksiran dalam Pendidikan" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Fasa Verifikasi *</label>
+            <select id="phaseSelect" name="phase" onchange="renderLecturerChecklist()" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="Fasa Perancangan">Fasa Perancangan (JST, Soalan, Rubrik, JSU)</option>
+              <option value="Fasa Selepas Moderasi">Fasa Selepas Moderasi (LAM-PT-04-01/02/03/04)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Pautan Bahan (Google Drive / i-TEMS)</label>
+            <input type="url" name="materialLink" placeholder="https://drive.google.com/..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Muat Naik Fail (Boleh pilih banyak fail)</label>
+            <input id="fileInput" type="file" name="documents" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.zip" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Atau Muat Naik Satu Folder</label>
+            <input id="folderInput" type="file" webkitdirectory directory multiple class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
+          </div>
+          <div class="md:col-span-2 bg-blue-50/60 border border-blue-200 rounded-lg p-4">
+            <h3 class="text-sm font-semibold text-blue-900 mb-1">Senarai Semak Bahan Diperlukan (Mengikut Checklist PD)</h3>
+            <p class="text-xs text-blue-700 mb-2">Pastikan bahan yang dimuat naik atau dipautkan memenuhi perkara berikut sebelum menghantar:</p>
+            <div id="lecturerChecklistPreview" class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-xs text-slate-700 max-h-48 overflow-y-auto"></div>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-medium text-slate-700 mb-1">Catatan kepada Pemeriksa Dalam</label>
+            <textarea name="notes" rows="2" placeholder="Sebarang maklumat tambahan..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+          <div class="md:col-span-2 flex items-center gap-3">
+            <button type="submit" class="bg-blue-700 hover:bg-blue-800 text-white font-medium px-5 py-2.5 rounded-lg text-sm shadow-sm">
+              Hantar Dokumen
+            </button>
+            <span id="formMessage" class="text-sm font-medium"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Semakan Status Penghantaran -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <h3 class="text-base font-semibold text-slate-900">Senarai &amp; Status Penghantaran Terkini</h3>
+          <input id="lecturerSearch" type="text" oninput="loadSubmissions()" placeholder="Cari Kod Kursus / Nama / ID..." class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm w-full sm:w-64" />
+        </div>
+        <div id="lecturerList" class="space-y-3 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PAPAN PEMUKA PD -->
+    <section id="sectionPD" class="hidden space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900">Papan Pemuka Pemeriksa Dalam (PD)</h2>
+            <p class="text-sm text-slate-500">Semak dokumen, lengkapkan senarai semak verifikasi, dan rekodkan ulasan.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="filterPhase" onchange="loadSubmissions()" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+              <option value="Semua">Semua Fasa</option>
+              <option value="Fasa Perancangan">Fasa Perancangan</option>
+              <option value="Fasa Selepas Moderasi">Fasa Selepas Moderasi</option>
+            </select>
+            <select id="filterStatus" onchange="loadSubmissions()" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+              <option value="Semua">Semua Status</option>
+              <option value="Menunggu Semakan">Menunggu Semakan</option>
+              <option value="Perlu Pemurnian">Perlu Pemurnian</option>
+              <option value="Disahkan">Disahkan</option>
+            </select>
+          </div>
+        </div>
+        <div id="pdList" class="space-y-3 text-sm"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Verifikasi PD -->
+  <div id="verifyModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex justify-between items-start border-b pb-3 mb-4">
+        <div>
+          <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Verifikasi Dokumen</h3>
+          <p id="modalSubtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <button onclick="closeVerifyModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+
+      <div id="modalMaterials" class="mb-4 p-3 bg-slate-50 rounded-lg border text-sm space-y-1"></div>
+
+      <form id="verifyForm" class="space-y-4">
+        <input type="hidden" id="verifyId" />
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+            <h4 class="font-semibold text-sm text-slate-800">Senarai Semak Verifikasi (Tandakan Ya jika dipatuhi)</h4>
+            <button type="button" onclick="runAutoCheck()" id="btnAutoCheck" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg font-medium shadow-sm">
+              Auto-Semak Checklist &amp; Jana Cadangan
+            </button>
+          </div>
+          <p id="autoCheckInfo" class="text-xs text-indigo-700 mb-2 hidden"></p>
+          <div id="checklistContainer" class="space-y-2 max-h-60 overflow-y-auto border rounded-lg p-3 bg-slate-50 text-sm"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Status Verifikasi</label>
+            <select id="verifyStatus" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+              <option value="Menunggu Semakan">Menunggu Semakan</option>
+              <option value="Perlu Pemurnian">Perlu Pemurnian</option>
+              <option value="Disahkan">Disahkan / Lulus</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Pemeriksa Dalam (PD)</label>
+            <input id="verifiedBy" type="text" placeholder="Nama PD" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Ulasan Keseluruhan</label>
+          <textarea id="overallComment" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Cadangan Penambahbaikan</label>
+          <textarea id="improvementSuggestion" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t">
+          <button type="button" onclick="closeVerifyModal()" class="px-4 py-2 rounded-lg border text-sm">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium">Simpan Verifikasi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
